@@ -2,9 +2,11 @@
 
 A full-stack **Learning Management System (LMS)** for online learning: course management, student and teacher portals, lessons, quizzes, assignments, and learning progress tracking, built with the **MERN stack** (MongoDB, Express, React, Node.js) and JavaScript.
 
-> **Status: In development.** Frontend (`frontend/`) and backend (`backend/`) source is uploaded. The public landing page is a placeholder while the real app deployment is prepared. There are no public demo credentials.
+> **Status: Frontend live, backend env pending.** The exact LMS frontend (`frontend/`) is deployed. The backend (`backend/`) is deployed as a serverless project, but login/API need `MONGO_URI` and `JWT_SECRET` set in the Vercel dashboard by the owner (never in chat or git) plus a privately seeded database. There are no public demo credentials.
 
-Live placeholder: https://learning-management-system-gold-seven.vercel.app
+Live LMS: https://lms-zabeeh.vercel.app
+
+Backend API: https://lms-backend-zabeeh.vercel.app/api/health
 
 ## Overview
 
