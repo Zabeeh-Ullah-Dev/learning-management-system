@@ -28,10 +28,13 @@ router.get('/students', protect, authorize('admin', 'teacher'), async (req, res,
 // POST /api/users/students
 router.post('/students', protect, authorize('admin'), async (req, res, next) => {
   try {
+    if (!req.body.password || String(req.body.password).length < 8) {
+      return res.status(400).json({ message: 'A password of at least 8 characters is required' });
+    }
     const created = await User.create({
       ...req.body,
       role: 'student',
-      password: req.body.password || 'College@123',
+      password: req.body.password,
     });
     res.status(201).json(sanitize(created));
   } catch (err) {
@@ -77,10 +80,13 @@ router.get('/teachers', protect, authorize('admin', 'teacher'), async (req, res,
 // POST /api/users/teachers
 router.post('/teachers', protect, authorize('admin'), async (req, res, next) => {
   try {
+    if (!req.body.password || String(req.body.password).length < 8) {
+      return res.status(400).json({ message: 'A password of at least 8 characters is required' });
+    }
     const created = await User.create({
       ...req.body,
       role: 'teacher',
-      password: req.body.password || 'College@123',
+      password: req.body.password,
     });
     res.status(201).json(sanitize(created));
   } catch (err) {

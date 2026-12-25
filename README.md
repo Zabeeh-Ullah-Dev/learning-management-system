@@ -2,7 +2,9 @@
 
 A full-stack **Learning Management System (LMS)** for online learning: course management, student and teacher portals, lessons, quizzes, assignments, and learning progress tracking, built with the **MERN stack** (MongoDB, Express, React, Node.js) and JavaScript.
 
-> **Status: In development.** Source code upload is pending. Features below describe the planned scope of this e-learning platform and are not yet verified in this repository. There is no live demo link and no demo credentials at this stage.
+> **Status: In development.** Frontend (`frontend/`) and backend (`backend/`) source is uploaded. The public landing page is a placeholder while the real app deployment is prepared. There are no public demo credentials.
+
+Live placeholder: https://learning-management-system-gold-seven.vercel.app
 
 ## Overview
 
@@ -44,7 +46,53 @@ This education platform is designed to help teachers create and manage online co
 
 ## Getting Started
 
-Setup instructions will be added when the source code is uploaded. Planned local setup will cover installing dependencies, configuring environment variables (never commit real secrets or a `.env` file), running the backend API, and running the React frontend.
+Never commit real secrets or a `.env` file. Set environment variables locally in
+`backend/.env` / `frontend/.env`, and in production in the hosting dashboards
+(Vercel / backend host). See `backend/.env.example` and `frontend/.env.example`.
+
+Backend environment variables:
+
+- `MONGO_URI` — MongoDB Atlas connection string
+- `JWT_SECRET` — long random secret for signing tokens
+- `CLIENT_URL` / `CLIENT_URLS` — frontend origin(s) allowed by CORS,
+  comma-separated, for example the production frontend URL
+- `NODE_ENV=production` in production
+- `PORT` — local/traditional host only, not needed on Vercel
+- Seed only: `SEED_ADMIN_PASSWORD`, `SEED_TEACHER_PASSWORD`,
+  `SEED_STUDENT_PASSWORD` — strong unique passwords, at least 12 characters
+  each. `npm run seed` fails clearly if any is missing; there are no
+  default seed passwords.
+
+Frontend environment variables:
+
+- `VITE_API_URL` — backend API base URL including `/api`, for example
+  `https://your-backend.vercel.app/api`
+
+Local run:
+
+```bash
+cd backend && npm install && npm run seed && npm run dev
+cd frontend && npm install && npm run dev
+```
+
+Warning: seed passwords were previously committed in this public repository,
+so they remain in git history even after removal from the current tree.
+Rotate/change the password of any account that was ever seeded with them,
+and never reuse those passwords anywhere.
+
+## Deployment Preparation
+
+- Backend is Vercel-serverless-ready: deploy a Vercel project with Root
+  Directory `backend/`; `backend/api/index.js` exports the Express app and
+  `backend/vercel.json` rewrites requests to it. Local `npm start` still
+  connects and listens normally. Health check: `GET /api/health`.
+- Frontend: deploy a Vercel project with Root Directory `frontend/` and set
+  `VITE_API_URL` to the deployed backend URL plus `/api`.
+- After the frontend URL is known, set backend `CLIENT_URL`/`CLIENT_URLS`
+  to that exact origin and redeploy the backend.
+- Seed production only after setting the `SEED_*_PASSWORD` variables in a
+  private environment; seeding deletes existing collections, so never run
+  it against a database with real data.
 
 ## Keywords
 

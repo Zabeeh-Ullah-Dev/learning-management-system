@@ -14,6 +14,20 @@ import {
   Timetable,
 } from './models/AcademicModels.js';
 
+const requiredSeedPassword = (name) => {
+  const value = process.env[name];
+  if (!value || value.length < 12) {
+    throw new Error(`${name} must be set to a strong password of at least 12 characters before seeding. No default seed password is provided.`);
+  }
+  return value;
+};
+
+const seedPasswords = {
+  student: requiredSeedPassword('SEED_STUDENT_PASSWORD'),
+  teacher: requiredSeedPassword('SEED_TEACHER_PASSWORD'),
+  admin: requiredSeedPassword('SEED_ADMIN_PASSWORD'),
+};
+
 const runSeed = async () => {
   await connectDB();
 
@@ -35,7 +49,7 @@ const runSeed = async () => {
     {
       name: 'Muhammad Hamza',
       email: 'student@college.edu.pk',
-      password: 'College@123',
+      password: seedPasswords.student,
       role: 'student',
       registrationId: 'CS-2024-014',
       department: 'Computer Science',
@@ -48,7 +62,7 @@ const runSeed = async () => {
     {
       name: 'Dr. Tariq Mehmood',
       email: 'teacher@college.edu.pk',
-      password: 'College@123',
+      password: seedPasswords.teacher,
       role: 'teacher',
       registrationId: 'EMP-104',
       department: 'Computer Science',
@@ -60,7 +74,7 @@ const runSeed = async () => {
     {
       name: 'Prof. Sajjad Ahmad',
       email: 'admin@college.edu.pk',
-      password: 'College@123',
+      password: seedPasswords.admin,
       role: 'admin',
       registrationId: 'ADM-001',
       department: 'Administration',

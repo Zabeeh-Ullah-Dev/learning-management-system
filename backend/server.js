@@ -101,6 +101,19 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Serverless (Vercel) has no long-running listen() to connect first,
+// so ensure the database connection before handling API routes.
+app.use('/api', async (req, res, next) => {
+  if (req.path === '/health') return next();
+  try {
+    await connectDB();
+    return next();
+  } catch (err) {
+    console.error('Database connection failed:', err.message);
+    return res.status(503).json({ message: 'Database unavailable' });
+  }
+});
+
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
@@ -139,11 +152,17 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-connectDB()
-  .then(() => {
-    app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
-  })
-  .catch((err) => {
-    console.error('Database connection failed:', err.message);
-    process.exit(1);
-  });
+// Local / traditional host: connect then listen.
+// Vercel serverless: backend/api/index.js imports the exported app instead.
+if (!process.env.VERCEL) {
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
+    })
+    .catch((err) => {
+      console.error('Database connection failed:', err.message);
+      process.exit(1);
+    });
+}
+
+export default app;
