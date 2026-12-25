@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Management System (LMS) | React Node Express MongoDB</title>
+<meta name="description" content="Full-stack Learning Management System (LMS) built with React, Node.js, Express and MongoDB for courses, students, teachers, lessons, quizzes, assignments and progress tracking. Currently in development.">
+<meta name="author" content="Zabeeh Ullah">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learning Management System (LMS) | React Node Express MongoDB">
+<meta property="og:description" content="A full-stack e-learning platform for courses, student and teacher portals, quizzes, assignments and progress tracking. In development.">
+<meta property="og:url" content="https://learning-management-system.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#faf6ef">
+<link rel="canonical" href="https://learning-management-system.vercel.app/">
+<style>
+:root{--ivory:#faf6ef;--paper:#fffdf8;--charcoal:#2b2620;--muted:#6f6455;--amber:#b45309;--amber-soft:#fdeeda;--line:#e7dcc8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--charcoal);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+a{color:var(--amber)}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+header{padding:26px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.brand{font-weight:800;letter-spacing:.02em}
+.brand span{color:var(--amber)}
+.status{display:inline-block;background:var(--amber-soft);border:1px solid #f0c48a;color:#7c3f06;border-radius:999px;padding:4px 14px;font-size:.85rem;font-weight:700}
+main{padding:64px 0 30px}
+.eyebrow{font-family:system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:700;color:var(--amber);margin:0 0 14px}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:0 0 20px;font-weight:700}
+.lead{font-size:1.2rem;color:var(--muted);max-width:44rem;margin:0 0 26px}
+.notice{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:12px;padding:18px 22px;max-width:44rem;margin:0 0 34px}
+.notice strong{color:#7c3f06}
+.actions{display:flex;gap:14px;flex-wrap:wrap;font-family:system-ui,sans-serif;margin-bottom:64px}
+.btn{display:inline-block;background:var(--amber);color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px}
+.btn:hover{background:#92400e}
+.btn.ghost{background:transparent;color:var(--amber);border:2px solid var(--amber)}
+h2{font-size:1.8rem;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:42rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:56px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{margin:0 0 10px;font-size:1.25rem}
+.card h3::before{content:"";display:block;width:38px;height:4px;background:var(--amber);border-radius:2px;margin-bottom:14px}
+.card ul{margin:0;padding-left:20px;color:var(--muted)}
+.stack{display:flex;gap:10px;flex-wrap:wrap;font-family:system-ui,sans-serif;margin:0 0 56px;padding:0;list-style:none}
+.stack li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-family:system-ui,sans-serif;font-size:.95rem}
+@media (max-width:560px){main{padding-top:42px}.actions .btn{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand">Learning Management <span>System</span></div>
+  <span class="status">In development</span>
+</header>
+<main class="wrap">
+  <p class="eyebrow">Full-stack e-learning platform · MERN stack</p>
+  <h1>Learning Management System (LMS)</h1>
+  <p class="lead">Online courses, student and teacher portals, lessons, quizzes, assignments and progress tracking, built with React, Node.js, Express and MongoDB.</p>
+  <div class="notice" role="note">
+    <strong>Status: In development.</strong> This is a placeholder landing page. The full application is not live yet: secure backend deployment and environment setup are pending, and there are no demo accounts or login credentials on this page.
+  </div>
+  <div class="actions">
+    <a class="btn" href="https://github.com/Zabeeh-Ullah-Dev/learning-management-system">View on GitHub</a>
+    <a class="btn ghost" href="https://github.com/Zabeeh-Ullah-Dev">Author: Zabeeh Ullah</a>
+  </div>
+
+  <h2>Planned features</h2>
+  <p class="sub">The planned scope of the platform for the three people who use it every day.</p>
+  <section class="grid" aria-label="Planned features">
+    <article class="card">
+      <h3>Students</h3>
+      <ul>
+        <li>Student portal with enrolled courses</li>
+        <li>Structured lessons and course materials</li>
+        <li>Quizzes with instant results</li>
+        <li>Assignment submissions, grades and feedback</li>
+        <li>Learning progress and completion tracking</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Teachers</h3>
+      <ul>
+        <li>Teacher dashboard for course management</li>
+        <li>Create courses, modules and lessons</li>
+        <li>Build quizzes and assignments</li>
+        <li>Review submissions and give feedback</li>
+        <li>Track enrollment and student performance</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Admin</h3>
+      <ul>
+        <li>Manage students, teachers and courses</li>
+        <li>Role-based access control</li>
+        <li>Platform overview and moderation</li>
+        <li>Enrollment and content oversight</li>
+      </ul>
+    </article>
+  </section>
+
+  <h2>Tech stack</h2>
+  <p class="sub">A MERN full-stack architecture with REST APIs.</p>
+  <ul class="stack">
+    <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li>
+    <li>JavaScript</li><li>HTML</li><li>CSS</li><li>REST APIs</li>
+  </ul>
+</main>
+<footer class="wrap">
+  Built by <a href="https://github.com/Zabeeh-Ullah-Dev">Zabeeh Ullah</a>, full-stack / MERN developer.
+  Source: <a href="https://github.com/Zabeeh-Ullah-Dev/learning-management-system">github.com/Zabeeh-Ullah-Dev/learning-management-system</a>
+</footer>
+</body>
+</html>
