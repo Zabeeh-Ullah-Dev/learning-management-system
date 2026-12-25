@@ -10,7 +10,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const handleSessionExpired = () => {
       setUser(null);
-      toast.error('Your session expired. Please sign in again.');
+      toast.error('Your session expired. Please sign in again.', { id: 'session-expired' });
     };
     window.addEventListener('gdcb-session-expired', handleSessionExpired);
 

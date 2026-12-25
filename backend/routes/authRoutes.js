@@ -12,7 +12,9 @@ const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const cookieOptions = (remember = true) => ({
   httpOnly: true,
-  sameSite: 'lax',
+  // Frontend is on a different vercel.app subdomain (cross-site), so Lax
+  // cookies are not sent back; None + Secure is required in production.
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
   secure: process.env.NODE_ENV === 'production',
   ...(remember ? { maxAge: 7 * 24 * 60 * 60 * 1000 } : {}),
 });
@@ -64,7 +66,7 @@ router.post('/logout', protect, async (req, res, next) => {
     await User.findByIdAndUpdate(req.user._id, { $inc: { tokenVersion: 1 } });
     res.clearCookie('gdcb_token', {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       secure: process.env.NODE_ENV === 'production',
     });
     res.json({ message: 'Logged out successfully' });
@@ -121,7 +123,7 @@ router.put('/change-password', protect, async (req, res, next) => {
 
     const freshToken = signToken(user._id, user.role, user.tokenVersion);
     res.cookie('gdcb_token', freshToken, cookieOptions(true));
-    res.json({ message: 'Password updated successfully' });
+    res.json({ message: 'Password updated successfully', token: freshToken });
   } catch (err) {
     next(err);
   }

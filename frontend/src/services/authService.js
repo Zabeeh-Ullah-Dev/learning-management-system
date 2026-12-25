@@ -1,16 +1,22 @@
-import { apiRequest } from './api';
+import { apiRequest, TOKEN_KEY, SESSION_TOKEN_KEY } from './api';
 
 const USER_KEY = 'gdcb_lms_v1_auth_user';
 const SESSION_USER_KEY = 'gdcb_lms_session_user';
 
-const persistUser = (user, remember = true) => {
+const persistUser = (user, remember = true, token) => {
+  const existingToken =
+    token || sessionStorage.getItem(SESSION_TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
   sessionStorage.removeItem(SESSION_USER_KEY);
+  localStorage.removeItem(TOKEN_KEY);
+  sessionStorage.removeItem(SESSION_TOKEN_KEY);
   if (!user) return;
   if (remember) {
     localStorage.setItem(USER_KEY, JSON.stringify(user));
+    if (existingToken) localStorage.setItem(TOKEN_KEY, existingToken);
   } else {
     sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(user));
+    if (existingToken) sessionStorage.setItem(SESSION_TOKEN_KEY, existingToken);
   }
 };
 
@@ -21,7 +27,7 @@ export const authService = {
       body: JSON.stringify({ identifier, password, remember }),
     });
 
-    persistUser(data.user, remember);
+    persistUser(data.user, remember, data.token);
     return data.user;
   },
 
@@ -60,10 +66,20 @@ export const authService = {
   },
 
   async changePassword(_email, currentPassword, newPassword) {
-    await apiRequest('/auth/change-password', {
+    const data = await apiRequest('/auth/change-password', {
       method: 'PUT',
       body: JSON.stringify({ currentPassword, newPassword }),
     });
+    // Password change bumps tokenVersion; keep the fresh token or the next
+    // request would look like an expired session.
+    if (data.token) {
+      const isSession = Boolean(sessionStorage.getItem(SESSION_USER_KEY));
+      if (isSession) {
+        sessionStorage.setItem(SESSION_TOKEN_KEY, data.token);
+      } else {
+        localStorage.setItem(TOKEN_KEY, data.token);
+      }
+    }
     return true;
   },
 
@@ -75,5 +91,7 @@ export const authService = {
     }
     localStorage.removeItem(USER_KEY);
     sessionStorage.removeItem(SESSION_USER_KEY);
+    localStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(SESSION_TOKEN_KEY);
   },
 };
